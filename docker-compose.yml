@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  svc-gerenciamento:
+    build:
+      context: ./gerenciamento
+      dockerfile: Dockerfile
+    container_name: svc-gerenciamento
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./gerenciamento/app/data:/app/data
+    networks:
+      - escola_net
+
+  svc-reservas:
+    build:
+      context: ./reservas
+      dockerfile: Dockerfile
+    container_name: svc-reservas
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./reservas/app/data:/app/data
+    networks:
+      - escola_net
+    depends_on:
+      - svc-gerenciamento
+
+  svc-atividades:
+    build:
+      context: ./atividades
+      dockerfile: Dockerfile
+    container_name: svc-atividades
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./atividades/app/data:/app/data
+    networks:
+      - escola_net
+    depends_on:
+      - svc-gerenciamento
+
+networks:
+  escola_net:
+    driver: bridge
